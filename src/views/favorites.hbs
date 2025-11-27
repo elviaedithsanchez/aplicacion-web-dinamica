@@ -1,0 +1,54 @@
+<div class="mb-12 text-center">
+    <h1 class="text-3xl font-light text-gray-800 mb-2">Más Aplaudidas</h1>
+    <p class="text-gray-500 font-light">El ranking de sabiduría</p>
+</div>
+
+{{#if error}}
+    <div class="bg-red-50 text-red-700 px-4 py-3 rounded border border-red-100 mb-6 text-center" role="alert">
+        <span class="block sm:inline">{{error}}</span>
+    </div>
+{{/if}}
+
+{{#unless favorites.length}}
+    <div class="text-center py-20">
+        <p class="text-gray-400 font-light text-lg mb-4">Aún no has aplaudido ninguna cita.</p>
+        <a href="/" class="text-sm uppercase tracking-widest text-gray-800 border-b border-gray-800 pb-1 hover:text-gray-600 hover:border-gray-600 transition-all">
+            Ir a Aplaudir
+        </a>
+    </div>
+{{else}}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {{#each favorites}}
+            <div class="bg-white p-8 rounded shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-indigo-500 flex flex-col justify-between h-full relative">
+                <div class="absolute top-4 right-4 bg-indigo-50 text-indigo-700 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
+                    {{this.claps}}
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="font-serif text-xl text-gray-900 mb-4 leading-tight pr-8">{{this.title}}</h2>
+                    <p class="text-gray-600 font-light leading-relaxed text-sm mb-6 whitespace-pre-line">{{this.body}}</p>
+                </div>
+                <div class="pt-4 border-t border-gray-50 flex justify-between items-center gap-2">
+                     <form action="/clap" method="POST" class="flex-grow">
+                        <input type="hidden" name="externalId" value="{{this.externalId}}">
+                        <input type="hidden" name="title" value="{{this.title}}">
+                        <input type="hidden" name="body" value="{{this.body}}">
+                        <button type="submit" class="w-full flex items-center gap-1 text-xs uppercase tracking-widest text-indigo-500 hover:text-indigo-700 font-bold transition-colors text-left">
+                            <span>+1</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                            </svg>
+                        </button>
+                    </form>
+                     <form action="/favorites/delete/{{this.id}}" method="POST" onsubmit="return confirm('¿Eliminar?');">
+                        <button type="submit" class="text-xs uppercase tracking-widest text-red-300 hover:text-red-500 font-semibold transition-colors">
+                            Borrar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {{/each}}
+    </div>
+{{/unless}}
